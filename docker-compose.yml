@@ -1,0 +1,50 @@
+version: "3.9"
+
+services:
+  web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      - admin-api
+    volumes:
+      - ./runtime/chapters:/runtime/chapters
+      - ./runtime/data:/runtime/data
+    restart: unless-stopped
+
+  admin-api:
+    build:
+      context: ./frontend/api
+      dockerfile: Dockerfile
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - ./frontend/api/.env:/app/.env:ro
+      - ./frontend/scripts:/scripts:ro
+      - ./runtime/chapters:/public/chapters
+      - ./runtime/data:/public/data
+    expose:
+      - "4000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:4000/api/health',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # One-shot indexer you can run manually when needed
+  indexer:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+      - ./runtime/chapters:/runtime/chapters
+      - ./runtime/data:/runtime/data
+    environment:
+      - PUBLIC_DIR=/runtime
+    entrypoint: ["node", "scripts/update-chapters.mjs"]
+    profiles: ["manual"]
+
+volumes: {}

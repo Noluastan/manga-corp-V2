@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manga Reader - Démo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <header class="sidebar-header">
+        <div class="toolbar">
+          <button id="btnPrev" title="Chapitre précédent">◀</button>
+          <button id="btnNext" title="Chapitre suivant">▶</button>
+          <span id="chapterIndicator" class="indicator">Chapitre —</span>
+        </div>
+        <h1 class="series-title" id="seriesTitle">Grand Blue (démo)</h1>
+      </header>
+
+      <section class="chapters">
+        <h2>Chapitres</h2>
+        <ul id="chaptersList" class="chapters-list"></ul>
+      </section>
+
+      <section class="links optional">
+        <h2>Réseaux</h2>
+        <div class="qr-box">
+          <img id="qrImage" src="qr-demo.png" alt="QR" />
+        </div>
+        <div class="social">
+          <div>Discord: <a href="https://discord.gg/TUZqFQFaD5" target="_blank" rel="noreferrer">Lien</a></div>
+          <div>Twitter série: <a href="https://twitter.com/KAORUHANA_MP" target="_blank" rel="noreferrer">@KAORUHANA_MP</a></div>
+          <div>Twitter auteur: <a href="https://twitter.com/_MIKAMI_SAKA_" target="_blank" rel="noreferrer">@_MIKAMI_SAKA_</a></div>
+        </div>
+      </section>
+
+      <section class="favorites">
+        <h2>Favoris</h2>
+        <button id="btnFavorite">★ Ajouter aux favoris</button>
+        <button id="btnResume">↩ Reprendre la lecture</button>
+      </section>
+    </aside>
+
+    <main class="reader">
+      <div id="pagesContainer" class="pages"></div>
+    </main>
+  </div>
+
+  <template id="chapterItemTpl">
+    <li class="chapter-item">
+      <button class="chapter-btn">
+        <span class="number"></span>
+        <span class="title"></span>
+      </button>
+    </li>
+  </template>
+
+  <template id="pageTpl">
+    <section class="page">
+      <img class="page-img" />
+      <div class="comments">
+        <h3>Commentaires</h3>
+        <div class="comments-list"></div>
+        <div class="comment-form">
+          <input type="text" class="comment-input" placeholder="Ajouter un commentaire…" />
+          <button class="comment-send">Envoyer</button>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>

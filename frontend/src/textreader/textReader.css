@@ -1,0 +1,34 @@
+/* Light, neutral base */
+.text-reader { min-height: 100vh; background: #faf9f7; color: #111; }
+.text-reader .tr-header { max-width: 760px; margin: 0 auto; padding: 24px 16px 8px; display: flex; align-items: center; justify-content: space-between; }
+.text-reader .tr-title { font: 600 20px/1.4 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; margin: 0; color: #111; }
+.text-reader .tr-dark-toggle { appearance: none; border: 1px solid #ddd; background: #fff; color: #222; border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+.text-reader .tr-dark-toggle:hover { background: #f5f5f5; }
+
+.text-reader .tr-main { display: block; padding: 8px 16px 24px; }
+.text-reader .tr-article { max-width: 700px; margin: 0 auto; font: 400 18px/1.75 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; color: #111; }
+.text-reader .tr-article p { margin: 0 0 1.1em; }
+
+.text-reader .tr-footer { max-width: 760px; margin: 0 auto; padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.text-reader .tr-nav { display: flex; gap: 10px; }
+.text-reader .tr-btn { appearance: none; border: 1px solid #ddd; background: #fff; color: #222; border-radius: 8px; padding: 10px 14px; cursor: pointer; }
+.text-reader .tr-btn:hover { background: #f5f5f5; }
+.text-reader .tr-btn:disabled { opacity: .5; cursor: default; }
+.text-reader .tr-back .tr-link { color: #444; text-decoration: none; }
+.text-reader .tr-back .tr-link:hover { text-decoration: underline; }
+
+/* Dark mode */
+.text-reader.dark { background: #0f0f0f; color: #e7e7e7; }
+.text-reader.dark .tr-title { color: #f0f0f0; }
+.text-reader.dark .tr-dark-toggle { background: #1e1e1e; border-color: #333; color: #e7e7e7; }
+.text-reader.dark .tr-dark-toggle:hover { background: #242424; }
+.text-reader.dark .tr-article { color: #e2e2e2; }
+.text-reader.dark .tr-btn { background: #1e1e1e; border-color: #333; color: #e7e7e7; }
+.text-reader.dark .tr-btn:hover { background: #242424; }
+.text-reader.dark .tr-back .tr-link { color: #bdbdbd; }
+
+/* Responsive */
+@media (max-width: 640px) {
+  .text-reader .tr-title { font-size: 18px; }
+  .text-reader .tr-article { font-size: 16px; line-height: 1.8; }
+}

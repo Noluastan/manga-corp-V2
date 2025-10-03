@@ -1,0 +1,25 @@
+/* Admin page styles using provided palette */
+
+/* Container and cards */
+.admin-container { max-width: 880px; margin: 40px auto; padding: 0 16px; }
+.admin-header { display: flex; justify-content: space-between; align-items: baseline; }
+
+/* Typography colors */
+.hint { font-size: 14px; color: #666; }
+
+/* Fields */
+.field { padding-bottom: 10px; }
+label { color: #B2BAC8; font-size: 14px; display: block; padding-bottom: 4px; }
+.input { border-radius: 5px; background-color: #e9e9f7; padding: 5px; width: 100%; color: #7a7ab3; border: 1px solid #dadaf7; }
+.input:focus-visible { outline: 1px solid #aeaed6; }
+.input::placeholder { color: #bcbcdf; }
+select.input { appearance: none; }
+
+/* Buttons */
+button { background-color: #7878bd; margin-top: 10px; font-size: 14px; padding: 7px 12px; height: auto; font-weight: 500; color: white; border: none; border-radius: 6px; cursor: pointer; }
+button:hover { background-color: #5f5f9c; }
+
+/* Layout helpers */
+.row { display: flex; gap: 12px; flex-wrap: wrap; }
+.col { flex: 1; min-width: 260px; }
+.separator { align-self: end; color: #B2BAC8; }

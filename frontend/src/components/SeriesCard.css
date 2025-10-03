@@ -1,0 +1,80 @@
+/* Minimal reset for SeriesCard */
+:root {
+  --series-card-width: 280px;
+  --series-card-height: 420px;
+  --series-card-radius: 14px;
+}
+
+.series-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--series-card-width));
+  gap: 20px;
+  justify-content: start;
+}
+
+.series-card {
+  position: relative;
+  width: var(--series-card-width);
+  height: var(--series-card-height);
+  border-radius: var(--series-card-radius);
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+  background: #111;
+}
+.series-card:hover,
+.series-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.35);
+}
+.series-card:focus-visible { outline: none; }
+
+.series-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Simple bottom overlay for title */
+.series-overlay {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 10px 12px;
+  background: linear-gradient(to top, rgba(0,0,0,0.65), rgba(0,0,0,0));
+  color: #fff;
+  z-index: 1;
+}
+.series-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.series-card-link-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.set-cover-btn {
+  position: absolute;
+  right: 10px;
+  bottom: 60px;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  z-index: 3;
+}
+.set-cover-btn:hover { background: rgba(0,0,0,0.8); }

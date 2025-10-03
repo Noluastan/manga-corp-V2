@@ -1,0 +1,16 @@
+[Unit]
+Description=Manga Admin API (Node.js)
+After=network.target
+
+[Service]
+WorkingDirectory=/srv/manga/frontend/api
+Environment=NODE_ENV=production
+EnvironmentFile=/srv/manga/frontend/api/.env
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=5
+User=www-data
+Group=www-data
+
+[Install]
+WantedBy=multi-user.target

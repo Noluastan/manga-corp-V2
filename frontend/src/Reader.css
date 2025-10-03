@@ -1,0 +1,16 @@
+.reader-wrap{display:flex;flex-direction:column;min-height:100vh;background:#e9ecef;color:#222}
+.reader-top{display:flex;justify-content:space-between;align-items:center;padding:12px 24px;background:transparent}
+.reader-left{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.reader-page{flex:1;display:flex;align-items:center;justify-content:center;padding:20px}
+.reader-page img{max-width:100%;max-height:85vh;box-shadow:0 8px 24px rgba(0,0,0,0.6)}
+.reader-footer{padding:12px 24px;text-align:center;background:rgba(255,255,255,0.7)}
+.back{color:#222;text-decoration:none}
+
+/* Ensure buttons inside the reader page-wrap (click zones) are visually neutral */
+.page-wrap button { background: transparent !important; border: 0 !important; color: transparent !important; padding: 0 !important; margin: 0 !important; }
+
+/* Preserve dark mode look */
+body.dark-mode .reader-wrap{background:#111;color:#fff}
+body.dark-mode .reader-top{background:transparent}
+body.dark-mode .reader-footer{background:rgba(0,0,0,0.6)}
+body.dark-mode .back{color:#fff}

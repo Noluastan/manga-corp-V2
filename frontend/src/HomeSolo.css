@@ -1,0 +1,394 @@
+.solo-bg {
+  /* Background updated per request */
+  background: #e9ecef;
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+
+
+/* Dark Mode Styles */
+body.dark-mode .solo-bg {
+  background: #1a1a1a;
+  color: #ffffff;
+}
+.solo-hero {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.solo-hero-content {
+  z-index: 2;
+  max-width: 600px;
+  margin-left: 40px;
+}
+.solo-hero-label {
+  color: #ff6f91;
+  font-weight: bold;
+  letter-spacing: 2px;
+  font-size: 1em;
+  margin-bottom: 10px;
+}
+.solo-hero-title {
+  font-size: 2.7em;
+  font-weight: bold;
+  color: #ff6f91;
+  margin: 0 0 10px 0;
+}
+.solo-hero-tags {
+  margin-bottom: 10px;
+}
+.solo-tag {
+  display: inline-block;
+  background: #ff6f91;
+  color: #fff;
+  border-radius: 12px;
+  padding: 2px 14px;
+  font-size: 0.95em;
+  margin-right: 8px;
+}
+.solo-hero-desc {
+  color: #fff;
+  font-size: 1.1em;
+  margin-bottom: 18px;
+  text-shadow: 0 2px 8px #2226;
+}
+.solo-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.solo-hero-btn {
+  background: none;
+  border: 2px solid #ff6f91;
+  color: #ff6f91;
+  font-weight: bold;
+  padding: 8px 24px;
+  border-radius: 24px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.solo-hero-btn:hover {
+  background: #ff6f91;
+  color: #fff;
+}
+.solo-hero-status {
+  color: #fff;
+  font-size: 1em;
+  font-weight: bold;
+}
+.solo-hero-img {
+  position: absolute;
+  right: 60px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 380px;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 32px #2226);
+}
+.solo-hero-carousel {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 3;
+}
+.solo-carousel-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+.solo-carousel-dot.active {
+  opacity: 1;
+}
+.solo-series {
+  margin: 80px auto 0 auto; /* increased space below carousel */
+  /* Allow 4 cards of 280px + 3 gaps of 20px => 1180px; give a little breathing room */
+  max-width: 1240px;
+  padding: 0; /* avoid extra indent */
+}
+.solo-series-ongoing { margin-top: 24px; } /* pull up ongoing section further */
+.solo-series-finished { margin-top: 24px; } /* match spacing between sections */
+.solo-series h2 { margin-left: 0; }
+
+/* Deux colonnes alignées pour en cours / finis */
+.solo-sections {
+  margin: 80px auto 0 auto;
+  max-width: 1240px; /* keep in sync with .solo-series to align cards */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 32px;
+}
+.solo-sections .solo-series {
+  margin: 0;      /* éviter le recentrage auto */
+  max-width: none;
+  width: 100%;
+}
+.solo-sections .solo-series h2 { margin: 0 0 24px 0; }
+
+@media (max-width: 1120px) {
+  .solo-sections { grid-template-columns: 1fr; }
+}
+.solo-series h2 {
+  font-size: 2em;
+  font-weight: bold;
+  margin-bottom: 30px;
+  color: #222;
+  transition: color 0.3s ease;
+}
+
+.dark-mode .solo-series h2 {
+  color: #ffffff;
+}
+.solo-series-grid {
+  display: flex;
+  gap: 20px; /* spacing like bigsolo.org */
+}
+.solo-series-card {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 2px 12px #2222;
+  overflow: hidden;
+  width: 220px;
+  text-align: center;
+  transition: transform 0.2s, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dark-mode .solo-series-card {
+  background: #2a2a2a;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+}
+
+.solo-series-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 6px 24px #2223;
+}
+
+.dark-mode .solo-series-card:hover {
+  box-shadow: 0 6px 24px rgba(0,0,0,0.6);
+}
+.solo-series-card img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border: none;
+  display: block;
+  margin: 0 auto 0 auto;
+  background: #222;
+  border-radius: 12px 12px 0 0;
+}
+.card-image-wrap{position:relative}
+.card-overlay{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(0,0,0,0.6);color:#fff;padding:14px;border-radius:10px;opacity:0;transform:translateY(10px);transition:all .25s}
+.solo-series-card:hover .card-overlay{opacity:1;transform:translateY(0)}
+.card-desc{margin:0 0 10px 0;font-size:0.95em;line-height:1.3}
+.card-badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.card-badge{background:rgba(255,255,255,0.12);padding:6px 10px;border-radius:8px;font-size:0.85em}
+.card-ctas{display:flex;gap:8px}
+.card-cta{background:rgba(255,255,255,0.08);color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer}
+.card-cta.outline{background:transparent;border:1px solid rgba(255,255,255,0.12)}
+.solo-series-title {
+  font-size: 1.1em;
+  font-weight: bold;
+  margin: 18px 0 12px 0;
+  color: #222;
+  transition: color 0.3s ease;
+}
+
+.dark-mode .solo-series-title {
+  color: #ffffff;
+}
+
+/* Home-only override: reduce SeriesCard titles size to preserve DA */
+.solo-bg .series-title {
+  font-size: 1.22rem !important;
+  line-height: 1.25;
+  font-weight: 700;
+  margin-bottom: 4px !important; /* abaissé */
+}
+
+@media (max-width: 520px) {
+  .solo-bg .series-title {
+    font-size: 1.12rem !important;
+  }
+}
+
+/* Home-only: lower genres + chapter row by 7px */
+.solo-bg .series-card .series-meta {
+  margin-top: 7px !important;
+}
+.solo-bg .series-card:is(:hover, :focus-visible) .series-meta {
+  margin-top: 30px !important; /* previous 23px + 7px */
+}
+@media (max-width: 767px) {
+  .solo-series-grid {
+    flex-direction: column;
+    gap: 18px;
+  }
+  .solo-series { margin-top: 48px; } /* default spacing on mobile */
+  .solo-series-ongoing { margin-top: 16px; } /* pull up more on mobile */
+  .solo-series-finished { margin-top: 16px; } /* match spacing on mobile */
+  .solo-series-card img {
+    height: 180px;
+  }
+  .solo-hero-img {
+    display: none;
+  }
+}
+
+/* =============================
+   Accueil — Effets sur les cards
+   ============================= */
+/* Images en couleur directement (suppression du mode noir & blanc) */
+.solo-bg .series-card .series-bg {
+  filter: none;
+  transform: scale(1);
+  transition: transform var(--series-zoom-duration, 220ms) var(--series-ease, ease),
+              filter var(--series-filter-duration, 220ms) var(--series-ease, ease);
+}
+.solo-bg .series-card:is(:hover, :focus-visible) .series-bg {
+  filter: brightness(1.06) saturate(1.12);
+  transform: scale(1.04);
+}
+
+/* Désactiver l'animation de balayage grisé sur l'accueil */
+.solo-bg .series-sweep { display: none !important; }
+.solo-bg .series-card::after {
+  -webkit-mask-image: none !important;
+          mask-image: none !important;
+}
+.solo-bg .series-card:is(:hover, :focus-visible)::after {
+  opacity: 1; /* voile gris lisible au survol */
+}
+
+/* Apparition/translation douce du contenu textuel (surcouche accueil) */
+.solo-bg .series-card .series-title {
+  opacity: 0.95;
+  transition: transform var(--series-lift-duration, 180ms) var(--series-ease, ease),
+              opacity var(--series-lift-duration, 180ms) var(--series-ease, ease);
+}
+.solo-bg .series-card:is(:hover, :focus-visible) .series-title {
+  opacity: 1;
+  transform: translateY(0); /* ne remonte plus */
+}
+.solo-bg .series-card .series-meta {
+  opacity: 0;
+  transform: translateY(12px);
+  max-height: 0;
+  transition: transform var(--series-actions-duration, 240ms) var(--series-ease, ease),
+              opacity var(--series-actions-duration, 240ms) var(--series-ease, ease),
+              max-height var(--series-actions-duration, 240ms) var(--series-ease, ease),
+              margin-top var(--series-actions-duration, 240ms) var(--series-ease, ease);
+}
+.solo-bg .series-card:is(:hover, :focus-visible) .series-meta {
+  opacity: 1;
+  transform: translateY(0);
+  max-height: 180px;
+  margin-top: 30px; /* effet plus marqué sur la home */
+}
+
+/* Accueil: toujours afficher les 2 boutons (Ch. + Ép.) */
+.solo-bg .series-actions { grid-template-columns: 1fr 1fr !important; }
+.solo-bg .series-btn-right { display: inline-flex !important; }
+
+/* =============================
+   Alignement 4 colonnes (Séries en cours)
+   Force exactement 4 cartes sur une ligne pour éviter que Roshidere tombe dessous
+   ============================= */
+.solo-series-ongoing .series-grid {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: var(--series-grid-row-gap) var(--series-grid-gap);
+}
+.solo-series-ongoing .series-grid .series-card {
+  flex: 0 0 calc((100% - (3 * var(--series-grid-gap))) / 4);
+  max-width: calc((100% - (3 * var(--series-grid-gap))) / 4);
+  width: calc((100% - (3 * var(--series-grid-gap))) / 4) !important;
+}
+/* Préserve un wrapping naturel sur écrans étroits (<860px) : on laisse alors retomber en dessous via media query */
+@media (max-width: 860px) {
+  .solo-series-ongoing .series-grid .series-card {
+    flex: 0 0 calc((100% - var(--series-grid-gap)) / 2);
+    max-width: calc((100% - var(--series-grid-gap)) / 2);
+    width: calc((100% - var(--series-grid-gap)) / 2) !important;
+  }
+}
+
+/* =============================
+   Uiverse CTA button (scoped to Home slider)
+   ============================= */
+.uiverse-btn {
+  position: relative;
+  display: inline-block;
+  padding: 20px 60px;
+  background-color: #000;
+  border: none;
+  font-size: 18px;
+  /* Restore original animation pacing */
+  transition: 500ms;
+  text-decoration: none;
+  color: #fff;
+}
+.uiverse-btn span {
+  color: #fff;
+  position: relative;
+  transition: 500ms;
+  transition-delay: 500ms;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+.uiverse-btn::before {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 0%;
+  left: 50%;
+  right: 50%;
+  top: 50%;
+  bottom: 50%;
+  /* Faster fill animation */
+  transition: 220ms ease;
+  transition-delay: 160ms;
+  background-color: var(--uiverse-color, red);
+  box-shadow:
+    0 0 10px rgba(0,0,0,0),
+    0 0 30px rgba(0,0,0,0),
+    0 0 50px rgba(0,0,0,0);
+}
+.uiverse-btn div {
+  transition: 500ms;
+  position: absolute;
+  background-color: var(--uiverse-color, red);
+  box-shadow:
+    0 0 15px rgba(0,0,0,0),
+    0 0 30px rgba(0,0,0,0),
+    0 0 50px rgba(0,0,0,0);
+}
+/* Desaturate the whole button slightly; on hover restore full saturation */
+.uiverse-btn { filter: saturate(0.75); }
+.uiverse-btn:hover { filter: saturate(1); }
+.uiverse-btn .top { width: 15px; height: 2px; top: 0; left: 0; }
+.uiverse-btn .bottom { width: 15px; height: 2px; bottom: 0; right: 0; }
+.uiverse-btn .left { width: 2px; height: 15px; top: 0; left: 0; }
+.uiverse-btn .right { width: 2px; height: 15px; bottom: 0; right: 0; }
+.uiverse-btn:hover { color: #fff; }
+.uiverse-btn:hover span { color: #fff; }
+.uiverse-btn:hover::before { width: 100%; height: 100%; top: 0; left: 0; right: 0; bottom: 0; }
+.uiverse-btn:hover .top, .uiverse-btn:hover .bottom { width: 100%; }
+.uiverse-btn:hover .left, .uiverse-btn:hover .right { height: 100%; }
+
+/* (Card CTA Uiverse styles removed after reverting to previous card buttons) */

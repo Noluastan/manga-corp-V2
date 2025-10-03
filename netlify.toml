@@ -1,0 +1,49 @@
+[build]
+  base = "frontend"
+  publish = "build"
+  command = "npm ci && npm run build"
+
+[build.environment]
+  NODE_VERSION = "20"
+  REACT_APP_ADMIN_API = "/api"
+
+# Proxy the Admin API to your VPS/domain
+[[redirects]]
+  from = "/api/*"
+  to = "https://manga-corporation.com/api/:splat"
+  status = 200
+  force = true
+
+# Proxy dynamic content hosted on the VPS
+[[redirects]]
+  from = "/data/*"
+  to = "https://manga-corporation.com/data/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/chapters/*"
+  to = "https://manga-corporation.com/chapters/:splat"
+  status = 200
+  force = true
+
+# SPA fallback so client-side routing works on Netlify
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Prevent caching of data/chapters if proxied via VPS
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"
+    Pragma = "no-cache"
+    Expires = "0"
+
+[[headers]]
+  for = "/chapters/*"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"
+    Pragma = "no-cache"
+    Expires = "0"
